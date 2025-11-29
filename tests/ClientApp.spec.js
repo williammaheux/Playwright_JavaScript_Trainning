@@ -40,7 +40,8 @@ const { test, expect } = require('@playwright/test')
 
 // });
 
-test('Client App Login', async ({page}) => {
+test('Client App Login', async ({page})) => 
+{
     const products = page.locator(".card-body");
     await page.goto("https://rahulshettyacademy.com/client")
     await page.locator("#userEmail").type("wil.yam@live.fr");
@@ -96,4 +97,4 @@ test('Client App Login', async ({page}) => {
     }
     const orderIdDetails = await page.locator(".order-details h3").textContent();
     expect(orderId.includes(orderIdDetails)).toBeTruthy();
-});
+};
