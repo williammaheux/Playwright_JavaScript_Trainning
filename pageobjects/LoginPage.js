@@ -2,18 +2,23 @@ class LoginPage {
 
 constructor(page) 
 {
-  this.signInbutton= page.locator("[value='Login']");
-  this.userName= page.locator("#userEmail");
-  this.password= page.locator("#userPassword");
+    this.page = page;
+    this.signInbutton= page.locator("[value='Login']");
+    this.userName= page.locator("#userEmail");
+    this.password= page.locator("#userPassword");
 }
 
-validLogin()
+async goTo()
 {
-    await page.locator("#userEmail").fill(email);
-    await page.locator("#userPassword").fill(password);
-    await page.locator("[value='Login']").click();
-    await page.waitForLoadState('networkidle');
+    await this.page.goto("https://rahulshettyacademy.com/client");
 }
 
-
-
+async validLogin(username, password)
+{
+    await this.userName.type(username);
+     await this.password.type(password);
+     await this.signInbutton.click();
+    
+}
+}
+module.exports = {LoginPage};
